@@ -2,8 +2,8 @@ export function startSaveTheDate(): void {
   const CONFIG = {
     names: ["Meryl", "Joshua"],
     date: "2027-05-01T14:00:00+08:00",
-    location: "Bacolod City",
-    note: "Formal Invitation To Follow",
+    timeZone: "Asia/Manila",
+    note: "Invitations to follow",
     doneMessage: "Today's the day",
   };
 
@@ -11,17 +11,20 @@ export function startSaveTheDate(): void {
 
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
 
-  $("when").textContent = new Date(CONFIG.date).toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-  $("where").textContent = CONFIG.location;
-  $("note").textContent = CONFIG.note;
-  document.title = `Save the date: ${CONFIG.names.join(" & ")}`;
+  function ordinal(n: number): string {
+    if (n % 100 >= 11 && n % 100 <= 13) return "th";
+    return ["th", "st", "nd", "rd"][n % 10] ?? "th";
+  }
 
-  const pad = (n: number) => String(n).padStart(2, "0");
+  function renderDate(): void {
+    const d = new Date(CONFIG.date);
+    const day = Number(d.toLocaleDateString("en-GB", { day: "numeric", timeZone: CONFIG.timeZone }));
+    const month = d.toLocaleDateString("en-GB", {
+      month: "long",
+      timeZone: CONFIG.timeZone,
+    });
+    $("when").innerHTML = `${day}<sup>${ordinal(day)}</sup> of ${month}`;
+  }
 
   function tick(): void {
     const diff = target - Date.now();
@@ -34,11 +37,21 @@ export function startSaveTheDate(): void {
     }
 
     const s = Math.floor(diff / 1000);
-    $("days").textContent = String(Math.floor(s / 86400));
-    $("hours").textContent = pad(Math.floor((s % 86400) / 3600));
-    $("minutes").textContent = pad(Math.floor((s % 3600) / 60));
-    $("seconds").textContent = pad(s % 60);
+    const values: Record<string, number> = {
+      days: Math.floor(s / 86400),
+      hours: Math.floor((s % 86400) / 3600),
+      minutes: Math.floor((s % 3600) / 60),
+      seconds: s % 60,
+    };
+
+    for (const [unit, n] of Object.entries(values)) {
+      $(`u-${unit}`).textContent = `${n} ${n === 1 ? unit.slice(0, -1) : unit}`;
+    }
   }
+
+  document.title = `Save the date: ${CONFIG.names.join(" & ")}`;
+  $("note").textContent = CONFIG.note;
+  renderDate();
 
   const timer = setInterval(tick, 1000);
   tick();
