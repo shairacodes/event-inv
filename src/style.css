@@ -317,7 +317,7 @@ img {
   animation: typewriter 2s steps(21, end) 2.8s both; /* types after the date finishes */
 }
 .bottom {
-  animation: fade-in 1s ease 2.2s both;
+  animation: fade-in 1s ease 5s both; /* after the note finishes typing (2.8s + 2s) */
 }
 
 @media (prefers-reduced-motion: reduce) {
