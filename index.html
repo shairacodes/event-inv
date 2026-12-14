@@ -6,12 +6,11 @@
     <title>Save the Date</title>
     <meta name="description" content="Save the date for our wedding." />
     <link rel="preload" href="/fonts/BadRussian.woff2" as="font" type="font/woff2" crossorigin />
-    <script>document.documentElement.classList.add("js");</script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <main class="page">
-      <section class="intro">
+      <section class="stage">
         <h1 class="title">
           <img
             class="title-img"
@@ -21,26 +20,15 @@
             height="1215"
           />
         </h1>
-        <div class="details">
-          <p class="date" id="when"></p>
-          <img
-            class="glasses"
-            src="/images/cup.png"
-            alt="Two champagne glasses tied together with a ribbon"
-            width="1366"
-            height="1258"
-          />
-          <p class="note" id="note"></p>
-        </div>
 
-        <a class="scroll-cue" href="#countdown-section" aria-label="Scroll down">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M6 13l6 6 6-6" />
-          </svg>
-        </a>
-      </section>
+        <img
+          class="flowers"
+          src="/images/flower-bg.png"
+          alt=""
+          width="4098"
+          height="4644"
+        />
 
-      <div class="photo-wrap reveal">
         <img
           class="photo"
           src="/images/couple-photo.png"
@@ -48,9 +36,12 @@
           width="1366"
           height="1258"
         />
-      </div>
 
-      <section class="bottom reveal" id="countdown-section">
+        <p class="date" id="when"></p>
+        <p class="note" id="note"></p>
+      </section>
+
+      <section class="bottom">
         <div class="countdown" id="countdown" role="timer" aria-label="Time until the wedding">
           <span class="unit" id="u-days"></span>
           <span class="unit" id="u-hours"></span>
