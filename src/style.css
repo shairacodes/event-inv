@@ -82,17 +82,16 @@ img {
   z-index: 3;
 }
 
-/* save-the-date.png is already tilted and has transparent padding: trim it */
+/* save-the-date-web.png is pre-trimmed (no transparent padding) */
 .title-img {
   max-width: none; /* otherwise the global img rule shrinks it inside the absolute title */
   width: min(92vw, 44rem);
-  aspect-ratio: 2969 / 802;
+  aspect-ratio: 2962 / 790;
   object-fit: contain;
-  object-view-box: inset(15.5% 0.9% 18.5% 2.5%);
 }
 
 /* Flower illustration sits at the bottom centre, behind the photo.
-   flower-bg.png has empty space at the top, so object-view-box trims it. */
+   flowers-web.png is a trimmed, web-sized copy of flower-bg.png. */
 .flowers {
   position: absolute;
   left: 0;
@@ -101,21 +100,19 @@ img {
   height: 80%;
   object-fit: contain;
   object-position: center bottom;
-  object-view-box: inset(23% 0 0 0);
   scale: 0.9; /* 10% smaller, anchored to the bottom */
   transform-origin: center bottom;
   z-index: 1;
 }
 
-/* couple-photo.png is already tilted and padded: trim padding, no extra rotation */
+/* couple-photo-web.png is pre-trimmed and already tilted: no extra rotation */
 .photo {
   position: absolute;
   left: 50%;
   top: 66%;
   width: min(46vw, 13rem);
-  aspect-ratio: 785 / 610;
+  aspect-ratio: 782 / 608;
   object-fit: contain;
-  object-view-box: inset(25% 21% 25% 21%);
   filter: var(--shadow);
   transform: translate(-50%, -50%);
   z-index: 2;
@@ -253,7 +250,7 @@ img {
     bottom: 0;
     width: 100vw;
     height: auto;
-    aspect-ratio: 4098 / 3576;
+    aspect-ratio: 1798 / 1537;
     scale: 1;
   }
   .date,
