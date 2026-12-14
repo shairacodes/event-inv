@@ -1,3 +1,18 @@
+@font-face {
+  font-family: "Copperplate Gothic";
+  src: url("/fonts/CopperplateGothic29BC.otf") format("opentype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bad Russian";
+  src: url("/fonts/BadRussian.woff2") format("woff2"),
+    url("/fonts/BadRussian.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   /* Colours: eyedrop the exact values from your design */
   --sage: #8aa583;
@@ -8,19 +23,16 @@
   --space-md: clamp(2.5rem, 13vw, 5rem);
   --space-lg: clamp(4rem, 22vw, 8rem);
 
-  /* Fonts: placeholders. To use your real fonts, add @font-face rules
-     (files in public/fonts/) and change these three lines. */
-  --font-script: "Mrs Saint Delafield", cursive;
-  --font-display: "Poiret One", system-ui, sans-serif;
-  --font-body: "Jost", system-ui, sans-serif;
+  /* Fonts (loaded via @font-face above):
+     body = normal text, heading = all h1-h6 */
+  --font-body: "Copperplate Gothic", system-ui, sans-serif;
+  --font-heading: "Bad Russian", system-ui, sans-serif;
 
   /* Spacing: small = inside a group, medium = between groups, large = page sections */
   --space-sm: clamp(1.25rem, 5.5vw, 2rem);
   --space-md: clamp(2.5rem, 11vw, 4rem);
   --space-lg: clamp(4rem, 18vw, 7rem);
 
-  /* Set to 0deg if your photo image is already tilted */
-  --photo-tilt: -2.5deg;
   --shadow: drop-shadow(0 6px 10px rgb(0 0 0 / 0.2));
 }
 
@@ -35,6 +47,16 @@ body {
   font-family: var(--font-body);
 }
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -42,18 +64,20 @@ img {
 }
 
 .page {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto 1fr;
   min-height: 100dvh;
   text-align: center;
 }
 
-/* ---------- Green top section ---------- */
-.top {
+/* ---------- Green top section (mobile: intro only, photo sits on white) ---------- */
+.intro {
+  position: relative;
   background: var(--sage);
   color: var(--cream);
-  min-height: 60dvh;
-  padding: var(--space-lg) 1.5rem;
+  min-height: 100dvh;
+  padding: var(--space-lg) 1.5rem calc(var(--space-lg) * 1.5);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -62,12 +86,16 @@ img {
 }
 
 .title {
-  font-family: var(--font-script);
-  font-weight: 400;
-  font-size: clamp(3.5rem, 16vw, 7rem);
-  line-height: 1.1;
-  margin: var(--space-sm) 0; /* room for the tilt */
-  transform: rotate(-7deg);
+  margin: 0;
+  line-height: 0;
+}
+
+/* save-the-date.png is already tilted and has transparent padding: trim it, no rotation */
+.title-img {
+  width: min(92vw, 36rem);
+  aspect-ratio: 2969 / 802;
+  object-fit: contain;
+  object-view-box: inset(15.5% 0.9% 18.5% 2.5%);
 }
 
 .details {
@@ -79,7 +107,7 @@ img {
 
 .date,
 .note {
-  font-family: var(--font-display);
+  font-family: var(--font-heading); /* Bad Russian */
   text-transform: uppercase;
   font-size: clamp(1.1rem, 4.5vw, 1.5rem);
   letter-spacing: 0.04em;
@@ -90,25 +118,39 @@ img {
   font-size: 0.55em;
 }
 
+/* cup.png has transparent padding; object-view-box trims it visually */
 .glasses {
   width: clamp(5rem, 22vw, 8rem);
-  filter: var(--shadow);
+  object-fit: contain;
+  object-view-box: inset(24.5% 25.5% 24.5% 25.5%);
+  aspect-ratio: 650 / 625;
 }
-/* ---------- White bottom section ---------- */
-.bottom {
-  flex: 1;
-  padding: var(--space-lg) 1.5rem calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
+/* ---------- Photo ---------- */
+.photo-wrap {
+  order: 3; /* mobile: photo last, below the countdown */
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  gap: var(--space-md);
+  align-items: flex-start;
+  padding: 0 1.5rem calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
 }
 
+/* couple-photo.png is already tilted and padded: trim padding, no extra rotation */
 .photo {
-  width: min(64vw, 22rem);
-  transform: rotate(var(--photo-tilt));
+  width: min(52vw, 17rem);
+  aspect-ratio: 785 / 610;
+  object-fit: contain;
+  object-view-box: inset(25% 21% 25% 21%);
   filter: var(--shadow);
+}
+
+/* ---------- White bottom section ---------- */
+.bottom {
+  order: 2; /* mobile: countdown right after the green section */
+  min-height: 0;
+  padding: var(--space-lg) 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .countdown {
@@ -144,5 +186,156 @@ img {
   }
   .unit:nth-child(even) {
     border-left: 2px solid currentColor;
+  }
+}
+
+/* ---------- Desktop: same order as mobile, larger type, page scrolls ---------- */
+@media (min-width: 52rem) {
+  .title-img {
+    width: min(56vw, 52rem);
+  }
+  .glasses {
+    width: clamp(7rem, 11vw, 10rem);
+  }
+  .photo {
+    width: min(28vw, 22rem);
+  }
+  .countdown {
+    font-size: clamp(0.95rem, 1.6vw, 1.5rem);
+  }
+}
+
+/* ---------- Mobile / vertical: timer band stays visible at the bottom of the first screen ---------- */
+@media (max-width: 51.99rem) {
+  .intro {
+    min-height: calc(100dvh - 6.5rem);
+  }
+  .bottom {
+    min-height: 6.5rem;
+    padding: 1.5rem;
+  }
+  .photo-wrap {
+    padding-top: var(--space-lg);
+  }
+}
+
+/* ---------- Animations ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Opening sequence: title, date, glasses, note appear one after another */
+.title,
+.date,
+.glasses,
+.note {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.title {
+  animation-name: fade-in;
+  animation-duration: 1.4s;
+  animation-delay: 0.2s;
+}
+.date {
+  animation-delay: 0.9s;
+}
+.glasses {
+  animation-delay: 1.2s;
+}
+/* Typewriter: reveal the text left to right, one step per character (21) */
+@keyframes typewriter {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.note {
+  animation: typewriter 2s steps(21, end) 1.8s both;
+}
+
+/* Below the fold: fade in when scrolled into view (see main.ts) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .date,
+  .glasses,
+  .note {
+    animation: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Scroll cue (desktop only) ---------- */
+.scroll-cue {
+  display: none;
+}
+
+@media (min-width: 52rem) {
+  .scroll-cue {
+    display: block;
+    position: absolute;
+    right: 2.5rem;
+    bottom: 2rem;
+    color: var(--cream);
+    opacity: 0;
+    animation: fade-in 1s ease 3.5s forwards, bob 2s ease-in-out 3.5s infinite;
+    transition: visibility 0s 0.4s;
+  }
+  .scroll-cue svg {
+    display: block;
+  }
+  .scroll-cue.hidden {
+    animation: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s 0.4s;
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    animation: none;
+    opacity: 1;
   }
 }

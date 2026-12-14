@@ -5,40 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Save the Date</title>
     <meta name="description" content="Save the date for our wedding." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Placeholder fonts: swap for your real ones later (see style.css) -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Jost:wght@400&family=Mrs+Saint+Delafield&family=Poiret+One&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/BadRussian.woff2" as="font" type="font/woff2" crossorigin />
+    <script>document.documentElement.classList.add("js");</script>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <main class="page">
-      <section class="top">
-        <h1 class="title">Save the Date</h1>
+      <section class="intro">
+        <h1 class="title">
+          <img
+            class="title-img"
+            src="/images/save-the-date.png"
+            alt="Save the Date"
+            width="3074"
+            height="1215"
+          />
+        </h1>
         <div class="details">
           <p class="date" id="when"></p>
           <img
             class="glasses"
-            src="/images/glasses-placeholder.svg"
+            src="/images/cup.png"
             alt="Two champagne glasses tied together with a ribbon"
-            width="200"
-            height="200"
+            width="1366"
+            height="1258"
           />
           <p class="note" id="note"></p>
         </div>
+
+        <a class="scroll-cue" href="#countdown-section" aria-label="Scroll down">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </a>
       </section>
 
-      <section class="bottom">
+      <div class="photo-wrap reveal">
         <img
           class="photo"
-          src="/images/photo-placeholder.svg"
+          src="/images/couple-photo.png"
           alt="Black and white photo of the couple in a polaroid frame"
-          width="510"
-          height="400"
+          width="1366"
+          height="1258"
         />
+      </div>
+
+      <section class="bottom reveal" id="countdown-section">
         <div class="countdown" id="countdown" role="timer" aria-label="Time until the wedding">
           <span class="unit" id="u-days"></span>
           <span class="unit" id="u-hours"></span>
